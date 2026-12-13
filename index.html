@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tatweer Global Egypt | Enterprise AI, Zero Trust &amp; Digital Infrastructure</title>
+
+  <!-- Google Fonts: Inter (LTR) & IBM Plex Sans Arabic (RTL) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Instant Theme Restoration Before Paint (Prevents Flash) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('tatweer-theme');
+        if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Configuration & Tatweer Brand V1 Audited Color Tokens -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            tatweer: {
+              deep: '#2352A4',
+              deepHover: '#1B4185',
+              sky: '#2D90CF',
+              skyHighContrast: '#5EB5EB',
+              graphite: '#737375',
+              canvas: '#FFFFFF',
+              surfaceSubtle: '#F5F7FA',
+              surfaceSkyTint: '#EBF4FB',
+              obsidian: '#060D1A',
+              darkSubtle: '#0B1528',
+              darkArch: '#0F1E38',
+              darkCard: '#11203B',
+              darkBorder: '#1E3356',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'IBM Plex Sans Arabic', 'sans-serif'],
+            arabic: ['IBM Plex Sans Arabic', 'Inter', 'sans-serif'],
+          },
+          letterSpacing: {
+            tightest: '-0.025em',
+            tighter: '-0.02em',
+          },
+          boxShadow: {
+            'card': '0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02)',
+            'card-hover': '0 14px 28px -8px rgba(35, 82, 164, 0.14), 0 4px 10px -2px rgba(15, 23, 42, 0.05)',
+            'card-dark': '0 8px 24px -4px rgba(3, 7, 16, 0.6)',
+            'card-dark-hover': '0 18px 36px -6px rgba(94, 181, 235, 0.14), 0 4px 14px -2px rgba(3, 7, 16, 0.75)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ===================================================================== */
+    /* AUDITED WCAG AA DUAL-THEME CSS CUSTOM PROPERTY SYSTEM                 */
+    /* ===================================================================== */
+    :root {
+      --bg-canvas: #FFFFFF;
+      --bg-surface-subtle: #F5F7FA;
+      --bg-surface-arch: #EBF4FB;
+      --bg-card: #FFFFFF;
+      --bg-card-elevated: #F5F7FA;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #5C5F66; /* WCAG AA >= 6.2:1 on #FFFFFF and #F5F7FA */
+      --brand-primary: #2352A4;
+      --brand-primary-hover: #1B4185;
+      --brand-accent: #2D90CF;
+      --brand-link: #1E4A96; /* WCAG AA >= 7.8:1 on #FFFFFF & #F5F7FA */
+      --border-hairline: #DCE3EC;
+      --border-accent: rgba(35, 82, 164, 0.22);
+      --mat-bg: #F5F7FA;
+      --mat-vignette: inset 0 0 0 1px rgba(15, 23, 42, 0.06);
+    }
+
+    html.dark {
+      --bg-canvas: #060D1A;
+      --bg-surface-subtle: #0B1528;
+      --bg-surface-arch: #0F1E38;
+      --bg-card: #11203B;
+      --bg-card-elevated: #0F1E38;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8; /* WCAG AA >= 6.4:1 on #060D1A & #11203B */
+      --brand-primary: #2352A4;
+      --brand-primary-hover: #2D90CF;
+      --brand-accent: #2D90CF;
+      --brand-link: #5EB5EB; /* WCAG AA >= 8.2:1 on #060D1A & #11203B */
+      --border-hairline: #1E3356;
+      --border-accent: rgba(94, 181, 235, 0.28);
+      --mat-bg: #0B1528;
+      --mat-vignette: inset 0 0 22px rgba(6, 13, 26, 0.42), inset 0 0 0 1px rgba(94, 181, 235, 0.16);
+    }
+
+    /* Base typography switching for seamless LTR / RTL harmony */
+    html[dir="ltr"] body {
+      font-family: 'Inter', sans-serif;
+    }
+    html[dir="rtl"] body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      line-height: 1.75;
+    }
+    html[dir="rtl"] p,
+    html[dir="rtl"] li {
+      line-height: 1.75;
+    }
+
+    /* Tatweer Architectural Square Grid Background (Matte, Zero Neon) */
+    .bg-tatweer-grid {
+      background-image:
+        linear-gradient(to right, rgba(35, 82, 164, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(35, 82, 164, 0.045) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    html.dark .bg-tatweer-grid {
+      background-image:
+        linear-gradient(to right, rgba(94, 181, 235, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(94, 181, 235, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Deep Blue Brand Anchor Structural Grid */
+    .bg-brand-anchor-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    /* Dark Mode Tonal Matting Frame & Soft Vignette for Light-Background Isometric Renders */
+    .tatweer-image-mat {
+      position: relative;
+      background-color: var(--mat-bg);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+    .tatweer-image-mat::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: var(--mat-vignette);
+      border-radius: inherit;
+      transition: box-shadow 0.3s ease;
+    }
+    html.dark .tatweer-image-mat img {
+      filter: brightness(0.91) contrast(1.04) saturate(1.03);
+      transition: filter 0.3s ease, opacity 0.3s ease, transform 0.5s ease;
+    }
+
+    /* Hide scrollbar for clean horizontal touch-scrollable tab strips on mobile/tablet */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Directional arrow utility that automatically flips in RTL */
+    html[dir="rtl"] .rtl-flip {
+      transform: scaleX(-1);
+    }
+
+    /* Uniform 1.6px Architectural Icon Micro-Motion */
+    .card-emblem svg {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .group:hover .card-emblem svg {
+      transform: translateY(-2px);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-surface-subtle);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    html.dark ::-webkit-scrollbar-thumb {
+      background: #1E3356;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #737375;
+    }
+  </style>
+</head>
+<body class="bg-[var(--bg-canvas)] text-[var(--text-primary)] antialiased overflow-x-hidden selection:bg-[#2D90CF]/20 selection:text-[#2352A4] dark:selection:bg-[#5EB5EB]/25 dark:selection:text-white transition-colors duration-300">
+
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY GLASSMORPHIC NAVIGATION BAR (AUDITED CONTRAST)              -->
+  <!-- ===================================================================== -->
+  <header id="navbar" class="sticky top-0 z-50 w-full bg-white/92 dark:bg-[#060D1A]/92 backdrop-blur-md border-b border-[var(--border-hairline)] transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+
+        <!-- Control 1: Tatweer Global Brand Identity with Progressive Pixel-Dissolve Mark -->
+        <a href="#" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#2352A4] dark:bg-[#11203B] border border-transparent dark:border-[#1E3356] flex items-center justify-center shadow-xs group-hover:bg-[#1B4185] dark:group-hover:border-[#5EB5EB]/50 transition-colors">
+            <!-- Tatweer Modular Square Proportion Mark -->
+            <svg class="w-5 h-5 sm:w-5.5 sm:h-5.5 text-white" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="10" height="10" rx="1.5" fill="currentColor" />
+              <rect x="15" y="3" width="6" height="6" rx="1" fill="#2D90CF" class="dark:fill-[#5EB5EB] group-hover:fill-white transition-colors" />
+              <rect x="3" y="15" width="6" height="6" rx="1" fill="#2D90CF" class="dark:fill-[#5EB5EB] group-hover:fill-white transition-colors" />
+              <rect x="11" y="15" width="4" height="4" rx="0.75" fill="currentColor" fill-opacity="0.75" />
+              <rect x="17" y="11" width="4" height="4" rx="0.75" fill="currentColor" fill-opacity="0.75" />
+              <rect x="17" y="17" width="4" height="4" rx="0.75" fill="currentColor" fill-opacity="0.45" />
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-base sm:text-lg font-bold tracking-tight text-[var(--text-primary)] leading-none" data-i18n="brandName">Tatweer Global</span>
+            <span class="text-[10px] sm:text-[11px] font-bold text-[var(--brand-link)] tracking-wider uppercase mt-1" data-i18n="brandSub">Egypt</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links (3 Core Anchors - WCAG AA Verified) -->
+        <nav class="hidden lg:flex items-center gap-9">
+          <a href="#solutions" class="text-sm font-semibold text-[var(--text-secondary)] hover:text-[var(--brand-link)] transition-colors" data-i18n="navSolutions">Solutions</a>
+          <a href="#architecture" class="text-sm font-semibold text-[var(--text-secondary)] hover:text-[var(--brand-link)] transition-colors" data-i18n="navArchitecture">Architecture</a>
+          <a href="#readiness" class="text-sm font-semibold text-[var(--text-secondary)] hover:text-[var(--brand-link)] transition-colors" data-i18n="navStandards">Standards</a>
+        </nav>
+
+        <!-- Right Controls: Language Switcher + Theme Toggle + Primary Pill CTA + Mobile Drawer Trigger -->
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <!-- Bilingual Language Toggle -->
+          <button
+            id="langToggleBtn"
+            type="button"
+            aria-label="Switch Language"
+            class="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold text-[var(--text-primary)] bg-[var(--bg-surface-subtle)] hover:bg-[#EBF4FB] dark:hover:bg-[#11203B] border border-[var(--border-hairline)] transition-colors cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-[var(--brand-link)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+            <span id="langToggleLabel">العربية</span>
+          </button>
+
+          <!-- Light / Dark Theme Toggle Button (Sun / Moon SVG) -->
+          <button
+            id="themeToggleBtn"
+            type="button"
+            onclick="toggleTheme()"
+            aria-label="Toggle Dark or Light Mode"
+            title="Switch Light / Dark Theme"
+            class="inline-flex items-center justify-center w-[42px] h-[42px] rounded-full text-[var(--brand-link)] bg-[var(--bg-surface-subtle)] hover:bg-[#EBF4FB] dark:hover:bg-[#11203B] border border-[var(--border-hairline)] transition-colors cursor-pointer"
+          >
+            <!-- Sun Icon (shown in Dark Mode) -->
+            <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+            <!-- Moon Icon (shown in Light Mode) -->
+            <svg class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+
+          <!-- Primary Pill CTA (Desktop - WCAG AA > 7.2:1 White on #2352A4) -->
+          <a
+            href="#contact"
+            class="hidden lg:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-[#2352A4] hover:bg-[#1B4185] dark:hover:bg-[#2D90CF] shadow-xs transition-all"
+          >
+            <span data-i18n="navCta">Get in Touch</span>
+            <svg class="w-4 h-4 rtl-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
+
+          <!-- Mobile & Tablet Hamburger Menu Toggle (< lg) -->
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobileNavDrawer"
+            aria-label="Toggle Navigation Menu"
+            class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl text-[var(--text-primary)] bg-[var(--bg-surface-subtle)] hover:bg-[#EBF4FB] dark:hover:bg-[#11203B] border border-[var(--border-hairline)] transition-colors cursor-pointer"
+          >
+            <svg id="hamburgerIcon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+            <svg id="closeMenuIcon" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Off-Canvas / Slide-Down Mobile & Tablet Drawer (<1024px) -->
+    <div id="mobileNavDrawer" class="hidden lg:hidden border-t border-[var(--border-hairline)] bg-white/98 dark:bg-[#0B1528]/98 backdrop-blur-xl shadow-xl">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-2">
+        <a href="#solutions" class="mobile-nav-link flex items-center justify-between min-h-[48px] px-4 py-3 rounded-xl text-base font-semibold text-[var(--text-primary)] hover:bg-[#EBF4FB] dark:hover:bg-[#11203B] hover:text-[var(--brand-link)] transition-colors">
+          <span data-i18n="navSolutions">Solutions</span>
+          <svg class="w-4 h-4 text-[var(--text-muted)] rtl-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="9 18 15 12 9 6" /></svg>
+        </a>
+        <a href="#architecture" class="mobile-nav-link flex items-center justify-between min-h-[48px] px-4 py-3 rounded-xl text-base font-semibold text-[var(--text-primary)] hover:bg-[#EBF4FB] dark:hover:bg-[#11203B] hover:text-[var(--brand-link)] transition-colors">
+          <span data-i18n="navArchitecture">Architecture</span>
+          <svg class="w-4 h-4 text-[var(--text-muted)] rtl-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="9 18 15 12 9 6" /></svg>
+        </a>
+        <a href="#readiness" class="mobile-nav-link flex items-center justify-between min-h-[48px] px-4 py-3 rounded-xl text-base font-semibold text-[var(--text-primary)] hover:bg-[#EBF4FB] dark:hover:bg-[#11203B] hover:text-[var(--brand-link)] transition-colors">
+          <span data-i18n="navStandards">Standards</span>
+          <svg class="w-4 h-4 text-[var(--text-muted)] rtl-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="9 18 15 12 9 6" /></svg>
+        </a>
+
+        <div class="pt-4 mt-2 border-t border-[var(--border-hairline)] grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <button
+            type="button"
+            onclick="toggleTheme()"
+            class="inline-flex items-center justify-center gap-2 min-h-[48px] px-4 py-3 rounded-xl text-sm font-semibold text-[var(--text-primary)] bg-[var(--bg-surface-subtle)] hover:bg-[#EBF4FB] dark:bg-[#11203B] dark:hover:bg-[#0F1E38] border border-[var(--border-hairline)] transition-colors cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-[#5EB5EB] hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="12" cy="12" r="5" /><line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" /><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" /><line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" /><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+            <svg class="w-4 h-4 text-[#2352A4] block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <span data-i18n="drawerThemeAction">Switch Theme</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="toggleLanguage(); closeMobileDrawer();"
+            class="inline-flex items-center justify-center gap-2 min-h-[48px] px-4 py-3 rounded-xl text-sm font-semibold text-[var(--text-primary)] bg-[var(--bg-surface-subtle)] hover:bg-[#EBF4FB] dark:bg-[#11203B] dark:hover:bg-[#0F1E38] border border-[var(--border-hairline)] transition-colors cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-[var(--brand-link)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+            <span data-i18n="drawerLangAction">Switch to العربية</span>
+          </button>
+
+          <a
+            href="#contact"
+            class="mobile-nav-link inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl text-sm font-semibold text-white bg-[#2352A4] hover:bg-[#1B4185] dark:hover:bg-[#2D90CF] shadow-xs transition-all"
+          >
+            <span data-i18n="navCta">Get in Touch</span>
+            <svg class="w-4 h-4 rtl-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Backdrop -->
+  <div id="mobileDrawerBackdrop" class="fixed inset-0 z-40 bg-slate-900/40 dark:bg-black/65 backdrop-blur-xs hidden lg:hidden"></div>
+
+  <main>
+    <!-- ===================================================================== -->
+    <!-- 2. HERO SECTION & TONALLY MATTED ARCHITECTURAL SHOWCASE               -->
+    <!-- ===================================================================== -->
+    <section class="relative overflow-hidden bg-[var(--bg-canvas)] bg-tatweer-grid border-b border-[var(--border-hairline)] py-12 sm:py-16 lg:py-24 transition-colors duration-300">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <!-- Left Column: Executive Positioning & Key Metrics -->
+          <div class="md:col-span-6 lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EBF4FB] dark:bg-[#0F1E38] border border-[var(--border-accent)] text-[var(--brand-link)] text-xs font-semibold">
+              <span class="w-2 h-2 rounded-xs bg-[#2D90CF] dark:bg-[#5EB5EB]"></span>
+              <span data-i18n="heroBadge">100% Egyptian Enterprise Technology Partner</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[var(--text-primary)] tracking-tighter leading-[1.15]" data-i18n="heroTitle">
+              Mission-Critical AI, Zero Trust &amp; Digital Infrastructure Built for Scale.
+            </h1>
+
+            <p class="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed max-w-xl" data-i18n="heroSubtitle">
+              Tatweer Global Egypt architects sovereign-ready cloud platforms, intelligent automation, and resilient cybersecurity frameworks for Egypt’s leading enterprises and public institutions.
+            </p>
+
+            <!-- Primary & Secondary Hero CTAs -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+              <a
+                href="#architecture"
+                class="min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm sm:text-base font-semibold text-white bg-[#2352A4] hover:bg-[#1B4185] dark:hover:bg-[#2D90CF] shadow-xs transition-all"
+              >
+                <span data-i18n="heroPrimaryCta">Explore System Architecture</span>
+                <svg class="w-4 h-4 rtl-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+              <a
+                href="#solutions"
+                class="min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm sm:text-base font-semibold text-[var(--text-primary)] bg-[var(--bg-surface-subtle)] hover:bg-[#EBF4FB] dark:bg-[#11203B] dark:hover:bg-[#0F1E38] border border-[var(--border-hairline)] transition-colors"
+              >
+                <span data-i18n="heroSecondaryCta">View Core Capabilities</span>
+              </a>
+            </div>
+
+            <!-- 3-Tier Credibility Strip -->
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-[var(--border-hairline)]">
+              <div>
+                <div dir="ltr" class="text-xl sm:text-2xl font-bold text-[var(--brand-link)] tracking-tight">100%</div>
+                <div class="text-xs font-medium text-[var(--text-muted)] mt-0.5" data-i18n="stat1Label">Egyptian Owned &amp; Operated</div>
+              </div>
+              <div>
+                <div dir="ltr" class="text-xl sm:text-2xl font-bold text-[var(--brand-link)] tracking-tight">ISO 27001</div>
+                <div class="text-xs font-medium text-[var(--text-muted)] mt-0.5" data-i18n="stat2Label">Security-First Architecture</div>
+              </div>
+              <div>
+                <div dir="ltr" class="text-xl sm:text-2xl font-bold text-[var(--brand-link)] tracking-tight">99.98%</div>
+                <div class="text-xs font-medium text-[var(--text-muted)] mt-0.5" data-i18n="stat3Label">Mission-Critical Uptime SLA</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Unobstructed Tonally Matted Tatweer Architectural Showcase -->
+          <div class="md:col-span-6 lg:col-span-6">
+            <div class="relative rounded-3xl bg-[#EBF4FB] dark:bg-[#0F1E38] border border-[var(--border-hairline)] p-3 sm:p-4 shadow-card dark:shadow-card-dark transition-colors duration-300">
+              <div class="tatweer-image-mat aspect-video w-full rounded-2xl overflow-hidden border border-[var(--border-hairline)]">
+                <img
+                  id="heroShowcaseImg"
+                  src="Gemini_Generated_Image_tgqvg3tgqvg3tgqv (1).jpeg"
+                  alt="Tatweer Global Smart Infrastructure and Intelligent Corridor Architecture"
+                  class="w-full h-full object-cover"
+                  onerror="this.onerror=null;this.src='https://placehold.co/1280x720/2352A4/FFFFFF?text=Tatweer+Smart+Infrastructure';"
+                />
+              </div>
+
+              <!-- Subtle Interactive Pillar Switcher Pills Outside the Image Frame -->
+              <div class="mt-3 flex flex-wrap items-center justify-between gap-2 px-1">
+                <div class="flex items-center gap-1.5" aria-hidden="true">
+                  <span class="w-2.5 h-2.5 rounded-xs bg-[#2352A4] dark:bg-[#5EB5EB]"></span>
+                  <span class="w-2 h-2 rounded-xs bg-[#2D90CF]"></span>
+                  <span class="w-1.5 h-1.5 rounded-xs bg-[#737375] dark:bg-slate-500"></span>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button
+                    type="button"
+                    data-hero-img="Gemini_Generated_Image_tgqvg3tgqvg3tgqv (1).jpeg"
+                    onclick="setHeroImage(this)"
+                    class="hero-pill min-h-[34px] px-3 py-1 rounded-lg text-xs font-semibold bg-[#2352A4] text-white transition-colors cursor-pointer"
+                    data-i18n="tabIot"
+                  >
+                    IoT &amp; Edge
+                  </button>
+                  <button
+                    type="button"
+                    data-hero-img="Gemini_Generated_Image_tgqvg3tgqvg3tgqv (3).jpeg"
+                    onclick="setHeroImage(this)"
+                    class="hero-pill min-h-[34px] px-3 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-[#11203B] text-[var(--text-secondary)] border border-[var(--border-hairline)] hover:text-[var(--brand-link)] transition-colors cursor-pointer"
+                    data-i18n="tabAi"
+                  >
+                    AI &amp; ML
+                  </button>
+                  <button
+                    type="button"
+                    data-hero-img="Gemini_Generated_Image_tgqvg3tgqvg3tgqv (2).jpeg"
+                    onclick="setHeroImage(this)"
+                    class="hero-pill min-h-[34px] px-3 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-[#11203B] text-[var(--text-secondary)] border border-[var(--border-hairline)] hover:text-[var(--brand-link)] transition-colors cursor-pointer"
+                    data-i18n="tabSecurity"
+                  >
+                    Zero Trust
+                  </button>
+                  <button
+                    type="button"
+                    data-hero-img="Gemini_Generated_Image_tgqvg3tgqvg3tgqv.jpeg"
+                    onclick="setHeroImage(this)"
+                    class="hero-pill min-h-[34px] px-3 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-[#11203B] text-[var(--text-secondary)] border border-[var(--border-hairline)] hover:text-[var(--brand-link)] transition-colors cursor-pointer"
+                    data-i18n="tabCloud"
+                  >
+                    Cloud &amp; RPA
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. SCANNABLE 6-CARD SOLUTIONS GRID (TONALLY MATTED VISUALS)           -->
+    <!-- ===================================================================== -->
+    <section id="solutions" class="relative py-14 sm:py-20 lg:py-24 bg-[var(--bg-surface-subtle)] border-b border-[var(--border-hairline)] transition-colors duration-300">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="max-w-3xl mb-10 sm:mb-14">
+          <span class="text-xs font-bold uppercase tracking-widest text-[var(--brand-link)]" data-i18n="solutionsEyebrow">Core Capabilities</span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[var(--text-primary)] tracking-tight mt-2" data-i18n="solutionsTitle">
+            Engineered Solutions for Modern Digital Transformation
+          </h2>
+          <p class="text-base text-[var(--text-secondary)] mt-3 leading-relaxed" data-i18n="solutionsSubtitle">
+            Six specialized technology practices working in concert to modernize legacy operations, harden security perimeters, and unlock real-time intelligence.
+          </p>
+        </div>
+
+        <!-- 6-Card Grid: Top 4 Pillars Feature Tonally Matted 16:9 Architectural Thumbnails + Bottom 2 Feature Clean Architectural Icon Headers -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+
+          <!-- 01. Artificial Intelligence & Machine Learning -->
+          <article class="group bg-[var(--bg-card)] rounded-2xl border border-[var(--border-hairline)] overflow-hidden shadow-card dark:shadow-card-dark hover:shadow-card-hover dark:hover:shadow-card-dark-hover hover:border-[#2352A4]/50 dark:hover:border-[#5EB5EB]/55 active:scale-[0.99] transition-all duration-200 flex flex-col justify-between">
+            <div>
+              <div class="tatweer-image-mat w-full h-44 border-b border-[var(--border-hairline)] overflow-hidden">
+                <img
+                  src="Gemini_Generated_Image_tgqvg3tgqvg3tgqv (3).jpeg"
+                  alt="Artificial Intelligence and Machine Learning Architecture"
+                  class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                  onerror="this.onerror=null;this.src='https://placehold.co/800x450/2352A4/FFFFFF?text=AI+%26+Machine+Learning';"
+                />
+              </div>
+              <div class="p-6 sm:p-7 pb-0 sm:pb-0">
+                <h3 class="text-lg font-bold text-[var(--text-primary)] tracking-tight" data-i18n="card1Title">Artificial Intelligence &amp; Machine Learning</h3>
+                <p class="text-sm text-[var(--text-secondary)] mt-2.5 leading-relaxed line-clamp-2" data-i18n="card1Desc">
+                  Deploy predictive analytics, Arabic/English NLP models, and computer vision pipelines tailored to operational data.
+                </p>
+              </div>
+            </div>
+            <div class="p-6 sm:p-7 pt-4 sm:pt-4 mt-5 border-t border-[var(--border-hairline)]">
+              <button type="button" onclick="selectArchitectureTab('ai')" class="w-full min-h-[40px] inline-flex items-center justify-between text-sm font-semibold text-[var(--brand-link)] group-hover:text-[#1B4185] dark:group-hover:text-white transition-colors cursor-pointer">
+                <span data-i18n="exploreLink">Explore Architecture</span>
+                <svg class="w-4 h-4 rtl-flip transform group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- 02. IoT & Smart Infrastructure -->
+          <article class="group bg-[var(--bg-card)] rounded-2xl border border-[var(--border-hairline)] overflow-hidden shadow-card dark:shadow-card-dark hover:shadow-card-hover dark:hover:shadow-card-dark-hover hover:border-[#2352A4]/50 dark:hover:border-[#5EB5EB]/55 active:scale-[0.99] transition-all duration-200 flex flex-col justify-between">
+            <div>
+              <div class="tatweer-image-mat w-full h-44 border-b border-[var(--border-hairline)] overflow-hidden">
+                <img
+                  src="Gemini_Generated_Image_tgqvg3tgqvg3tgqv (1).jpeg"
+                  alt="IoT and Smart Infrastructure Architecture"
+                  class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                  onerror="this.onerror=null;this.src='https://placehold.co/800x450/2D90CF/FFFFFF?text=IoT+%26+Edge+Computing';"
+                />
+              </div>
+              <div class="p-6 sm:p-7 pb-0 sm:pb-0">
+                <h3 class="text-lg font-bold text-[var(--text-primary)] tracking-tight" data-i18n="card2Title">IoT &amp; Edge Computing</h3>
+                <p class="text-sm text-[var(--text-secondary)] mt-2.5 leading-relaxed line-clamp-2" data-i18n="card2Desc">
+                  Connected edge telemetry, smart mobility grids, and real-time asset monitoring across cities and industrial sites.
+                </p>
+              </div>
+            </div>
+            <div class="p-6 sm:p-7 pt-4 sm:pt-4 mt-5 border-t border-[var(--border-hairline)]">
+              <button type="button" onclick="selectArchitectureTab('iot')" class="w-full min-h-[40px] inline-flex items-center justify-between text-sm font-semibold text-[var(--brand-link)] group-hover:text-[#1B4185] dark:group-hover:text-white transition-colors cursor-pointer">
+                <span data-i18n="exploreLink">Explore Architecture</span>
+                <svg class="w-4 h-4 rtl-flip transform group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- 03. Cybersecurity & Zero Trust -->
+          <article class="group bg-[var(--bg-card)] rounded-2xl border border-[var(--border-hairline)] overflow-hidden shadow-card dark:shadow-card-dark hover:shadow-card-hover dark:hover:shadow-card-dark-hover hover:border-[#2352A4]/50 dark:hover:border-[#5EB5EB]/55 active:scale-[0.99] transition-all duration-200 flex flex-col justify-between">
+            <div>
+              <div class="tatweer-image-mat w-full h-44 border-b border-[var(--border-hairline)] overflow-hidden">
+                <img
+                  src="Gemini_Generated_Image_tgqvg3tgqvg3tgqv (2).jpeg"
+                  alt="Cybersecurity and Zero Trust Perimeter Architecture"
+                  class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                  onerror="this.onerror=null;this.src='https://placehold.co/800x450/2352A4/FFFFFF?text=Cybersecurity+%26+Zero+Trust';"
+                />
+              </div>
+              <div class="p-6 sm:p-7 pb-0 sm:pb-0">
+                <h3 class="text-lg font-bold text-[var(--text-primary)] tracking-tight" data-i18n="card3Title">Cybersecurity &amp; Zero Trust</h3>
+                <p class="text-sm text-[var(--text-secondary)] mt-2.5 leading-relaxed line-clamp-2" data-i18n="card3Desc">
+                  Continuous identity verification, network micro-segmentation, and SOC threat defense for regulated enterprises.
+                </p>
+              </div>
+            </div>
+            <div class="p-6 sm:p-7 pt-4 sm:pt-4 mt-5 border-t border-[var(--border-hairline)]">
+              <button type="button" onclick="selectArchitectureTab('security')" class="w-full min-h-[40px] inline-flex items-center justify-between text-sm font-semibold text-[var(--brand-link)] group-hover:text-[#1B4185] dark:group-hover:text-white transition-colors cursor-pointer">
+                <span data-i18n="exploreLink">Explore Architecture</span>
+                <svg class="w-4 h-4 rtl-flip transform group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- 04. Cloud & Intelligent Automation (RPA) -->
+          <article class="group bg-[var(--bg-card)] rounded-2xl border border-[var(--border-hairline)] overflow-hidden shadow-card dark:shadow-card-dark hover:shadow-card-hover dark:hover:shadow-card-dark-hover hover:border-[#2352A4]/50 dark:hover:border-[#5EB5EB]/55 active:scale-[0.99] transition-all duration-200 flex flex-col justify-between">
+            <div>
+              <div class="tatweer-image-mat w-full h-44 border-b border-[var(--border-hairline)] overflow-hidden">
+                <img
+                  src="Gemini_Generated_Image_tgqvg3tgqvg3tgqv.jpeg"
+                  alt="Cloud Services and Intelligent Automation Architecture"
+                  class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                  onerror="this.onerror=null;this.src='https://placehold.co/800x450/2D90CF/FFFFFF?text=Cloud+%26+Automation';"
+                />
+              </div>
+              <div class="p-6 sm:p-7 pb-0 sm:pb-0">
+                <h3 class="text-lg font-bold text-[var(--text-primary)] tracking-tight" data-i18n="card5Title">Cloud Services &amp; Automation</h3>
+                <p class="text-sm text-[var(--text-secondary)] mt-2.5 leading-relaxed line-clamp-2" data-i18n="card5Desc">
+                  Hybrid and sovereign cloud migration, Kubernetes container orchestration, and resilient disaster recovery design.
+                </p>
+              </div>
+            </div>
+            <div class="p-6 sm:p-7 pt-4 sm:pt-4 mt-5 border-t border-[var(--border-hairline)]">
+              <button type="button" onclick="selectArchitectureTab('cloud')" class="w-full min-h-[40px] inline-flex items-center justify-between text-sm font-semibold text-[var(--brand-link)] group-hover:text-[#1B4185] dark:group-hover:text-white transition-colors cursor-pointer">
+                <span data-i18n="exploreLink">Explore Architecture</span>
+                <svg class="w-4 h-4 rtl-flip transform group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- 05. Network Infrastructure (Architectural 1.6px Icon + Pixel-Dissolve Square Accent) -->
+          <article class="group bg-[var(--bg-card)] rounded-2xl border border-[var(--border-hairline)] p-6 sm:p-7 shadow-card dark:shadow-card-dark hover:shadow-card-hover dark:hover:shadow-card-dark-hover hover:border-[#2352A4]/50 dark:hover:border-[#5EB5EB]/55 active:scale-[0.99] transition-all duration-200 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between mb-6">
+                <div class="card-emblem w-12 h-12 rounded-xl bg-[#EBF4FB] dark:bg-[#0F1E38] border border-[var(--border-hairline)] flex items-center justify-center group-hover:border-[#2352A4]/40 dark:group-hover:border-[#5EB5EB]/50 transition-colors">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="5" rx="1" stroke="#2352A4" class="dark:stroke-[#F8FAFC]" />
+                    <rect x="3" y="15" width="18" height="5" rx="1" stroke="#2352A4" class="dark:stroke-[#F8FAFC]" />
+                    <line x1="8" y1="9" x2="8" y2="15" stroke="#2D90CF" class="dark:stroke-[#5EB5EB]" />
+                    <line x1="16" y1="9" x2="16" y2="15" stroke="#2D90CF" class="dark:stroke-[#5EB5EB]" />
+                    <circle cx="7" cy="6.5" r="0.8" fill="#2D90CF" class="dark:fill-[#5EB5EB]" stroke="none" />
+                    <circle cx="7" cy="17.5" r="0.8" fill="#2D90CF" class="dark:fill-[#5EB5EB]" stroke="none" />
+                  </svg>
+                </div>
+                <!-- Tatweer Progressive Pixel-Dissolve Square Accent -->
+                <svg class="w-9 h-9" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                  <rect x="20" y="4" width="12" height="12" rx="1.5" fill="#2352A4" />
+                  <rect x="10" y="4" width="7" height="7" rx="1" fill="#2D90CF" class="dark:fill-[#5EB5EB]" />
+                  <rect x="25" y="19" width="7" height="7" rx="1" fill="#2D90CF" class="dark:fill-[#5EB5EB]" />
+                  <rect x="13" y="14" width="4" height="4" rx="0.75" fill="#737375" fill-opacity="0.6" />
+                  <rect x="18" y="21" width="4" height="4" rx="0.75" fill="#2352A4" fill-opacity="0.5" />
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-[var(--text-primary)] tracking-tight" data-i18n="card4Title">Network Infrastructure</h3>
+              <p class="text-sm text-[var(--text-secondary)] mt-2.5 leading-relaxed line-clamp-3" data-i18n="card4Desc">
+                Software-defined WAN fabrics, high-throughput data center backbones, and resilient carrier-grade connectivity engineered for uninterrupted national throughput.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-[var(--border-hairline)]">
+              <button type="button" onclick="selectArchitectureTab('iot')" class="w-full min-h-[40px] inline-flex items-center justify-between text-sm font-semibold text-[var(--brand-link)] group-hover:text-[#1B4185] dark:group-hover:text-white transition-colors cursor-pointer">
+                <span data-i18n="exploreLink">Explore Architecture</span>
+                <svg class="w-4 h-4 rtl-flip transform group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- 06. Intelligent Automation & Digital Advisory (Architectural 1.6px Icon + Pixel-Dissolve Square Accent) -->
+          <article class="group bg-[var(--bg-card)] rounded-2xl border border-[var(--border-hairline)] p-6 sm:p-7 shadow-card dark:shadow-card-dark hover:shadow-card-hover dark:hover:shadow-card-dark-hover hover:border-[#2352A4]/50 dark:hover:border-[#5EB5EB]/55 active:scale-[0.99] transition-all duration-200 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between mb-6">
+                <div class="card-emblem w-12 h-12 rounded-xl bg-[#EBF4FB] dark:bg-[#0F1E38] border border-[var(--border-hairline)] flex items-center justify-center group-hover:border-[#2352A4]/40 dark:group-hover:border-[#5EB5EB]/50 transition-colors">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="6" height="6" rx="1" stroke="#2352A4" class="dark:stroke-[#F8FAFC]" />
+                    <rect x="15" y="14" width="6" height="6" rx="1" stroke="#2352A4" class="dark:stroke-[#F8FAFC]" />
+                    <path d="M9 7h4a2 2 0 0 1 2 2v5" stroke="#2D90CF" class="dark:stroke-[#5EB5EB]" />
+                    <polyline points="12 12 15 15 18 12" stroke="#2D90CF" class="dark:stroke-[#5EB5EB]" />
+                  </svg>
+                </div>
+                <!-- Tatweer Progressive Pixel-Dissolve Square Accent -->
+                <svg class="w-9 h-9" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                  <rect x="20" y="4" width="12" height="12" rx="1.5" fill="#2352A4" />
+                  <rect x="10" y="4" width="7" height="7" rx="1" fill="#2D90CF" class="dark:fill-[#5EB5EB]" />
+                  <rect x="25" y="19" width="7" height="7" rx="1" fill="#2D90CF" class="dark:fill-[#5EB5EB]" />
+                  <rect x="13" y="14" width="4" height="4" rx="0.75" fill="#737375" fill-opacity="0.6" />
+                  <rect x="18" y="21" width="4" height="4" rx="0.75" fill="#2352A4" fill-opacity="0.5" />
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-[var(--text-primary)] tracking-tight" data-i18n="card6Title">Intelligent Automation &amp; RPA</h3>
+              <p class="text-sm text-[var(--text-secondary)] mt-2.5 leading-relaxed line-clamp-3" data-i18n="card6Desc">
+                Eliminate repetitive back-office bottlenecks with intelligent software bots integrated directly into ERP workflows and enterprise governance frameworks.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-[var(--border-hairline)]">
+              <button type="button" onclick="selectArchitectureTab('cloud')" class="w-full min-h-[40px] inline-flex items-center justify-between text-sm font-semibold text-[var(--brand-link)] group-hover:text-[#1B4185] dark:group-hover:text-white transition-colors cursor-pointer">
+                <span data-i18n="exploreLink">Explore Architecture</span>
+                <svg class="w-4 h-4 rtl-flip transform group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. INTERACTIVE SYSTEM STACK EXPLORER (4 ARCHITECTURAL IMAGE TABS)     -->
+    <!-- ===================================================================== -->
+    <section id="architecture" class="py-14 sm:py-20 lg:py-24 bg-[var(--bg-canvas)] border-b border-[var(--border-hairline)] transition-colors duration-300">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Header & Touch-Scrollable Pill Tabs -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-10">
+          <div class="max-w-2xl">
+            <span class="text-xs font-bold uppercase tracking-widest text-[var(--brand-link)]" data-i18n="archEyebrow">Reference Architecture</span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[var(--text-primary)] tracking-tight mt-2" data-i18n="archTitle">
+              Interactive System Stack Explorer
+            </h2>
+            <p class="text-base text-[var(--text-secondary)] mt-3 leading-relaxed" data-i18n="archSubtitle">
+              Inspect how Tatweer Global integrates edge ingestion, zero-trust security, and AI decision layers into a unified enterprise blueprint.
+            </p>
+          </div>
+
+          <div role="tablist" aria-label="Architecture Domains" class="w-full lg:w-auto overflow-x-auto no-scrollbar snap-x snap-mandatory pb-1 -mx-4 px-4 sm:mx-0 sm:px-0">
+            <div class="inline-flex items-center gap-2 p-1.5 rounded-2xl bg-[var(--bg-surface-subtle)] border border-[var(--border-hairline)] min-w-max">
+              <button
+                type="button"
+                role="tab"
+                data-tab="ai"
+                onclick="selectArchitectureTab('ai', false)"
+                class="arch-tab snap-start min-h-[44px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all cursor-pointer bg-[#2352A4] text-white shadow-xs"
+                data-i18n="tabAi"
+              >
+                AI &amp; ML
+              </button>
+              <button
+                type="button"
+                role="tab"
+                data-tab="security"
+                onclick="selectArchitectureTab('security', false)"
+                class="arch-tab snap-start min-h-[44px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all cursor-pointer text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                data-i18n="tabSecurity"
+              >
+                Zero Trust Security
+              </button>
+              <button
+                type="button"
+                role="tab"
+                data-tab="iot"
+                onclick="selectArchitectureTab('iot', false)"
+                class="arch-tab snap-start min-h-[44px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all cursor-pointer text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                data-i18n="tabIot"
+              >
+                IoT &amp; Edge
+              </button>
+              <button
+                type="button"
+                role="tab"
+                data-tab="cloud"
+                onclick="selectArchitectureTab('cloud', false)"
+                class="arch-tab snap-start min-h-[44px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all cursor-pointer text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                data-i18n="tabCloud"
+              >
+                Cloud &amp; RPA
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Architecture Workspace Panel (Sky-Tint Architectural Surface in Light / #0F1E38 in Dark) -->
+        <div class="rounded-3xl bg-[#EBF4FB] dark:bg-[#0F1E38] border border-[var(--border-hairline)] p-5 sm:p-8 lg:p-10 shadow-card dark:shadow-card-dark transition-colors duration-300">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+            <!-- Left Column: Crisp Editorial Specs & Deliverables (5 cols) -->
+            <div class="lg:col-span-5 space-y-6">
+              <div>
+                <span id="archBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white/80 dark:bg-[#11203B] text-[var(--brand-link)] border border-[var(--border-accent)]">
+                  AI &amp; Predictive Intelligence Blueprint
+                </span>
+                <h3 id="archPanelTitle" class="text-xl sm:text-2xl font-bold text-[var(--text-primary)] tracking-tight mt-3">
+                  Enterprise Cognitive &amp; Decision Pipeline
+                </h3>
+                <p id="archPanelDesc" class="text-sm text-[var(--text-secondary)] mt-2.5 leading-relaxed">
+                  Transforms raw operational logs and structured databases into real-time executive forecasting, Arabic NLP document routing, and automated anomaly alerts.
+                </p>
+              </div>
+
+              <!-- Key Technical Deliverables Checklist -->
+              <div class="bg-[var(--bg-card)] rounded-2xl border border-[var(--border-hairline)] p-5">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] mb-3.5" data-i18n="deliverablesHeading">
+                  Key Technical Deliverables
+                </h4>
+                <ul id="archDeliverables" class="space-y-3 text-sm text-[var(--text-primary)] font-medium">
+                  <!-- Populated dynamically via JS -->
+                </ul>
+              </div>
+
+              <!-- Direct Action Link to Pre-fill Consultation Form -->
+              <div>
+                <button
+                  type="button"
+                  onclick="prefillInquiryFromArch()"
+                  class="min-h-[48px] inline-flex items-center gap-2 text-sm font-semibold text-[var(--brand-link)] hover:text-[#1B4185] dark:hover:text-white transition-colors cursor-pointer"
+                >
+                  <span data-i18n="archRequestCta">Request Reference Blueprint for Your Organization</span>
+                  <svg class="w-4 h-4 rtl-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Column: Unobstructed Tonally Matted 16:9 Architectural Image Showcase (7 cols) -->
+            <div class="lg:col-span-7">
+              <div class="relative rounded-2xl bg-[var(--bg-card)] border border-[var(--border-hairline)] p-2.5 sm:p-3 shadow-xs transition-colors duration-300">
+                <div class="tatweer-image-mat aspect-video w-full rounded-xl overflow-hidden border border-[var(--border-hairline)]">
+                  <img
+                    id="archShowcaseImg"
+                    src="Gemini_Generated_Image_tgqvg3tgqvg3tgqv (3).jpeg"
+                    alt="Tatweer Global Reference System Architecture"
+                    class="w-full h-full object-cover"
+                    onerror="this.onerror=null;this.src='https://placehold.co/1280x720/2352A4/FFFFFF?text=Tatweer+Reference+Architecture';"
+                  />
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4B. ENTERPRISE DELIVERY METHODOLOGY STRIP                             -->
+    <!-- ===================================================================== -->
+    <section id="delivery" class="py-14 sm:py-20 bg-[var(--bg-surface-subtle)] border-b border-[var(--border-hairline)] transition-colors duration-300">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-10 sm:mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-[var(--brand-link)]" data-i18n="deliveryEyebrow">Execution Methodology</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[var(--text-primary)] tracking-tight mt-2" data-i18n="deliveryTitle">
+            Structured Enterprise Delivery Blueprint
+          </h2>
+          <p class="text-base text-[var(--text-secondary)] mt-2.5 leading-relaxed" data-i18n="deliverySubtitle">
+            A deterministic three-phase lifecycle engineered to de-risk complex national and enterprise deployments.
+          </p>
+        </div>
+
+        <div class="relative grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <div class="hidden md:block absolute top-11 left-[16%] right-[16%] h-0.5 bg-[#2352A4]/20 dark:bg-[#5EB5EB]/25 pointer-events-none"></div>
+
+          <!-- Phase 01 -->
+          <div class="relative bg-[var(--bg-card)] rounded-2xl border border-[var(--border-hairline)] p-6 sm:p-7 shadow-card dark:shadow-card-dark">
+            <div class="flex items-center justify-between mb-5">
+              <div dir="ltr" class="w-11 h-11 rounded-xl bg-[#2352A4] text-white font-bold text-sm flex items-center justify-center shadow-xs">
+                01
+              </div>
+            </div>
+            <h3 class="text-lg font-bold text-[var(--text-primary)]" data-i18n="phase1Title">Discovery &amp; Architecture</h3>
+            <p class="text-sm text-[var(--text-secondary)] mt-2 leading-relaxed" data-i18n="phase1Desc">
+              Security posture assessment, data residency mapping, and sovereign target-state blueprint sign-off.
+            </p>
+          </div>
+
+          <!-- Phase 02 -->
+          <div class="relative bg-[var(--bg-card)] rounded-2xl border border-[var(--border-hairline)] p-6 sm:p-7 shadow-card dark:shadow-card-dark">
+            <div class="flex items-center justify-between mb-5">
+              <div dir="ltr" class="w-11 h-11 rounded-xl bg-[#1B4185] dark:bg-[#2D90CF] text-white font-bold text-sm flex items-center justify-center shadow-xs">
+                02
+              </div>
+            </div>
+            <h3 class="text-lg font-bold text-[var(--text-primary)]" data-i18n="phase2Title">Sovereign Deployment</h3>
+            <p class="text-sm text-[var(--text-secondary)] mt-2 leading-relaxed" data-i18n="phase2Desc">
+              Zero-trust infrastructure provisioning, ERP/API integration, and automated penetration validation in Cairo.
+            </p>
+          </div>
+
+          <!-- Phase 03 -->
+          <div class="relative bg-[var(--bg-card)] rounded-2xl border border-[var(--border-hairline)] p-6 sm:p-7 shadow-card dark:shadow-card-dark">
+            <div class="flex items-center justify-between mb-5">
+              <div dir="ltr" class="w-11 h-11 rounded-xl bg-[#2352A4] text-white font-bold text-sm flex items-center justify-center shadow-xs">
+                03
+              </div>
+            </div>
+            <h3 class="text-lg font-bold text-[var(--text-primary)]" data-i18n="phase3Title">Managed Operations</h3>
+            <p class="text-sm text-[var(--text-secondary)] mt-2 leading-relaxed" data-i18n="phase3Desc">
+              Continuous SOC telemetry, MLOps model tuning, and dedicated on-site Egyptian engineering support.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. TATWEER DEEP BLUE (#2352A4) ENTERPRISE STANDARDS & READINESS ANCHOR -->
+    <!-- ===================================================================== -->
+    <section id="readiness" class="relative overflow-hidden py-14 sm:py-20 lg:py-24 bg-[#2352A4] dark:bg-[#060D1A] text-white border-b border-transparent dark:border-[var(--border-hairline)]">
+      <div class="absolute inset-0 bg-brand-anchor-grid pointer-events-none"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="max-w-3xl mb-10 sm:mb-14">
+          <span class="text-xs font-bold uppercase tracking-widest text-sky-200 dark:text-[#5EB5EB]" data-i18n="navyEyebrow">Why Tatweer Global Egypt</span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight mt-2" data-i18n="navyTitle">
+            Built for National Scale, Engineered with Local Accountability
+          </h2>
+          <p class="text-base text-sky-100/95 dark:text-slate-300 mt-3 leading-relaxed" data-i18n="navySubtitle">
+            As a standalone 100% Egyptian technology company, we combine rapid on-the-ground engineering in Heliopolis, Cairo with internationally benchmarked governance and security standards.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+
+          <!-- Standard Card 1: 100% Egyptian Ownership -->
+          <div class="rounded-2xl bg-white/[0.1] dark:bg-[#11203B] border border-white/20 dark:border-[#1E3356] p-5 sm:p-6 hover:border-white/45 dark:hover:border-[#5EB5EB]/55 transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-white/15 dark:bg-[#0F1E38] border border-white/25 dark:border-[#1E3356] text-white dark:text-[#5EB5EB] flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-white" data-i18n="pillar1Title">100% Egyptian Ownership</h3>
+            <p class="text-xs sm:text-sm text-sky-100/90 dark:text-slate-300 mt-2 leading-relaxed" data-i18n="pillar1Desc">
+              Standalone national technology enterprise with full local accountability and sovereign IP stewardship.
+            </p>
+          </div>
+
+          <!-- Standard Card 2: ISO 27001 & Data Residency Aligned -->
+          <div class="rounded-2xl bg-white/[0.1] dark:bg-[#11203B] border border-white/20 dark:border-[#1E3356] p-5 sm:p-6 hover:border-white/45 dark:hover:border-[#5EB5EB]/55 transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-white/15 dark:bg-[#0F1E38] border border-white/25 dark:border-[#1E3356] text-white dark:text-[#5EB5EB] flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <polyline points="9 12 11 14 15 10" />
+              </svg>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-white" data-i18n="pillar2Title">ISO 27001 &amp; Data Residency</h3>
+            <p class="text-xs sm:text-sm text-sky-100/90 dark:text-slate-300 mt-2 leading-relaxed" data-i18n="pillar2Desc">
+              Aligned with ISO 27001 controls, Egyptian data residency regulations, and strict Zero Trust access governance.
+            </p>
+          </div>
+
+          <!-- Standard Card 3: End-to-End Delivery -->
+          <div class="rounded-2xl bg-white/[0.1] dark:bg-[#11203B] border border-white/20 dark:border-[#1E3356] p-5 sm:p-6 hover:border-white/45 dark:hover:border-[#5EB5EB]/55 transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-white/15 dark:bg-[#0F1E38] border border-white/25 dark:border-[#1E3356] text-white dark:text-[#5EB5EB] flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                <line x1="12" y1="22.08" x2="12" y2="12" />
+              </svg>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-white" data-i18n="pillar3Title">End-to-End Delivery</h3>
+            <p class="text-xs sm:text-sm text-sky-100/90 dark:text-slate-300 mt-2 leading-relaxed" data-i18n="pillar3Desc">
+              From solution architecture and system integration to 24/7 managed operations without vendor lock-in.
+            </p>
+          </div>
+
+          <!-- Standard Card 4: Cairo Engineering Hub -->
+          <div class="rounded-2xl bg-white/[0.1] dark:bg-[#11203B] border border-white/20 dark:border-[#1E3356] p-5 sm:p-6 hover:border-white/45 dark:hover:border-[#5EB5EB]/55 transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-white/15 dark:bg-[#0F1E38] border border-white/25 dark:border-[#1E3356] text-white dark:text-[#5EB5EB] flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-white" data-i18n="pillar4Title">Cairo Engineering Hub</h3>
+            <p class="text-xs sm:text-sm text-sky-100/90 dark:text-slate-300 mt-2 leading-relaxed" data-i18n="pillar4Desc">
+              Rapid on-site engineering teams headquartered in Heliopolis, Cairo supporting critical national infrastructure.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. TOUCH-ERGONOMIC B2B PROJECT SCOPING & CONSULTATION SECTION         -->
+    <!-- ===================================================================== -->
+    <section id="contact" class="py-14 sm:py-20 lg:py-24 bg-[var(--bg-surface-subtle)] transition-colors duration-300">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+          <div class="lg:col-span-5 space-y-6">
+            <span class="text-xs font-bold uppercase tracking-widest text-[var(--brand-link)]" data-i18n="contactEyebrow">Initiate a Conversation</span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[var(--text-primary)] tracking-tight" data-i18n="contactTitle">
+              Scope Your Next Enterprise Initiative
+            </h2>
+            <p class="text-base text-[var(--text-secondary)] leading-relaxed" data-i18n="contactSubtitle">
+              Share your sector and technical priorities. A senior solutions architect from our Heliopolis, Cairo headquarters will respond within one business day.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4 pt-2">
+              <!-- Headquarters Address -->
+              <div class="flex items-start gap-3.5 p-4 rounded-xl bg-[var(--bg-card)] border border-[var(--border-hairline)]">
+                <div class="w-10 h-10 rounded-lg bg-[#EBF4FB] dark:bg-[#0F1E38] text-[var(--brand-link)] flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-sm font-bold text-[var(--text-primary)]" data-i18n="hqLabel">Headquarters</div>
+                  <div class="text-sm text-[var(--text-secondary)] mt-0.5 leading-snug" data-i18n="hqAddress">11th &amp; 12th Floor, Building 54, Thawra Street, Heliopolis, Cairo, Egypt</div>
+                </div>
+              </div>
+
+              <!-- Direct Phone & Enterprise Email -->
+              <div class="flex items-start gap-3.5 p-4 rounded-xl bg-[var(--bg-card)] border border-[var(--border-hairline)]">
+                <div class="w-10 h-10 rounded-lg bg-[#EBF4FB] dark:bg-[#0F1E38] text-[var(--brand-link)] flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-sm font-bold text-[var(--text-primary)]" data-i18n="emailLabel">Direct Line &amp; Inquiries</div>
+                  <div dir="ltr" class="text-sm text-[var(--brand-link)] font-semibold mt-0.5">+2 2414 9550 · info@tatweerglobal.eg</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="bg-[var(--bg-card)] rounded-3xl border border-[var(--border-hairline)] p-5 sm:p-8 lg:p-10 shadow-card dark:shadow-card-dark">
+
+              <form id="consultationForm" class="space-y-6">
+
+                <div>
+                  <label class="block text-sm font-bold text-[var(--text-primary)] mb-3" data-i18n="formSectorLabel">
+                    1. Select Your Sector
+                  </label>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="sectorSelector">
+                    <button type="button" data-sector="Government & Public Sector" onclick="selectSector(this)" class="sector-btn min-h-[48px] px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-[#2352A4] dark:border-[#5EB5EB] bg-[#EBF4FB] dark:bg-[#0F1E38] text-[var(--brand-link)] transition-all cursor-pointer" data-i18n="sectorGov">
+                      Government &amp; Public Sector
+                    </button>
+                    <button type="button" data-sector="Banking & Finance" onclick="selectSector(this)" class="sector-btn min-h-[48px] px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-[var(--border-hairline)] bg-[var(--bg-canvas)] dark:bg-[#0B1528] text-[var(--text-secondary)] hover:border-[#2352A4]/40 dark:hover:border-[#5EB5EB]/40 transition-all cursor-pointer" data-i18n="sectorBank">
+                      Banking &amp; Finance
+                    </button>
+                    <button type="button" data-sector="Telecom & Utilities" onclick="selectSector(this)" class="sector-btn min-h-[48px] px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-[var(--border-hairline)] bg-[var(--bg-canvas)] dark:bg-[#0B1528] text-[var(--text-secondary)] hover:border-[#2352A4]/40 dark:hover:border-[#5EB5EB]/40 transition-all cursor-pointer" data-i18n="sectorTelecom">
+                      Telecom &amp; Utilities
+                    </button>
+                    <button type="button" data-sector="Enterprise" onclick="selectSector(this)" class="sector-btn min-h-[48px] px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-[var(--border-hairline)] bg-[var(--bg-canvas)] dark:bg-[#0B1528] text-[var(--text-secondary)] hover:border-[#2352A4]/40 dark:hover:border-[#5EB5EB]/40 transition-all cursor-pointer" data-i18n="sectorEnterprise">
+                      Enterprise
+                    </button>
+                  </div>
+                  <input type="hidden" id="selectedSectorInput" value="Government & Public Sector" />
+                </div>
+
+                <div>
+                  <label for="solutionSelect" class="block text-sm font-bold text-[var(--text-primary)] mb-2" data-i18n="formSolutionLabel">
+                    2. Primary Solution Focus
+                  </label>
+                  <select
+                    id="solutionSelect"
+                    class="w-full min-h-[48px] rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface-subtle)] px-4 py-3 text-base text-[var(--text-primary)] font-medium focus:outline-none focus:ring-2 focus:ring-[#2352A4] dark:focus:ring-[#5EB5EB] focus:border-transparent"
+                  >
+                    <option value="Artificial Intelligence & Machine Learning" data-i18n="optAi">Artificial Intelligence &amp; Machine Learning</option>
+                    <option value="IoT & Edge Computing" data-i18n="optIot">IoT &amp; Edge Computing</option>
+                    <option value="Cybersecurity & Zero Trust" data-i18n="optSecurity">Cybersecurity &amp; Zero Trust</option>
+                    <option value="Network Infrastructure" data-i18n="optNetwork">Network Infrastructure</option>
+                    <option value="Cloud Services" data-i18n="optCloud">Cloud Services</option>
+                    <option value="Intelligent Automation & RPA" data-i18n="optRpa">Intelligent Automation &amp; RPA</option>
+                  </select>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label for="fullName" class="block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] mb-1.5" data-i18n="formNameLabel">Full Name *</label>
+                    <input
+                      type="text"
+                      id="fullName"
+                      required
+                      placeholder="e.g. Tarek El-Mansoury"
+                      class="w-full min-h-[48px] rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] dark:bg-[#0B1528] px-4 py-3 text-base text-[var(--text-primary)] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#2352A4] dark:focus:ring-[#5EB5EB] focus:border-transparent"
+                    />
+                  </div>
+                  <div>
+                    <label for="workEmail" class="block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] mb-1.5" data-i18n="formEmailLabel">Work Email *</label>
+                    <input
+                      type="email"
+                      id="workEmail"
+                      required
+                      placeholder="name@organization.eg"
+                      class="w-full min-h-[48px] rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] dark:bg-[#0B1528] px-4 py-3 text-base text-[var(--text-primary)] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#2352A4] dark:focus:ring-[#5EB5EB] focus:border-transparent"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="orgName" class="block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] mb-1.5" data-i18n="formOrgLabel">Organization / Ministry *</label>
+                  <input
+                    type="text"
+                    id="orgName"
+                    required
+                    placeholder="e.g. National Digital Transformation Authority"
+                    class="w-full min-h-[48px] rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] dark:bg-[#0B1528] px-4 py-3 text-base text-[var(--text-primary)] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#2352A4] dark:focus:ring-[#5EB5EB] focus:border-transparent"
+                  />
+                </div>
+
+                <div>
+                  <label for="projectNotes" class="block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] mb-1.5" data-i18n="formNotesLabel">Project Scope or RFP Timeline</label>
+                  <textarea
+                    id="projectNotes"
+                    rows="3"
+                    placeholder="Briefly describe your technical objectives, target timeline, or compliance requirements..."
+                    class="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] dark:bg-[#0B1528] px-4 py-3 text-base text-[var(--text-primary)] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#2352A4] dark:focus:ring-[#5EB5EB] focus:border-transparent"
+                  ></textarea>
+                </div>
+
+                <button
+                  type="submit"
+                  class="w-full min-h-[52px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-base font-semibold text-white bg-[#2352A4] hover:bg-[#1B4185] dark:hover:bg-[#2D90CF] shadow-xs transition-all cursor-pointer"
+                >
+                  <span data-i18n="formSubmitBtn">Submit Consultation Request</span>
+                  <svg class="w-4 h-4 rtl-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                  </svg>
+                </button>
+              </form>
+
+              <div id="confirmationState" class="hidden py-8 text-center space-y-4">
+                <div class="w-14 h-14 rounded-2xl bg-[#EBF4FB] dark:bg-[#0F1E38] border border-[var(--border-accent)] text-[var(--brand-link)] flex items-center justify-center mx-auto">
+                  <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </div>
+                <h3 class="text-xl font-bold text-[var(--text-primary)]" data-i18n="confirmTitle">Consultation Request Logged</h3>
+                <p id="confirmSummary" class="text-sm text-[var(--text-secondary)] max-w-md mx-auto leading-relaxed">
+                  Thank you. Our Cairo enterprise architecture desk has received your inquiry and will reach out shortly.
+                </p>
+                <div class="pt-3">
+                  <button
+                    type="button"
+                    onclick="resetConsultationForm()"
+                    class="min-h-[48px] inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-[var(--brand-link)] bg-[#EBF4FB] dark:bg-[#0F1E38] hover:bg-[#2352A4]/15 dark:hover:bg-[#11203B] border border-[var(--border-accent)] transition-colors cursor-pointer"
+                    data-i18n="confirmResetBtn"
+                  >
+                    Submit Another Inquiry
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[var(--bg-canvas)] border-t border-[var(--border-hairline)] py-10 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-xs bg-[#2352A4] dark:bg-[#5EB5EB]"></span>
+        <span class="text-sm font-bold text-[var(--text-primary)]" data-i18n="footerBrand">Tatweer Global Egypt</span>
+        <span class="text-xs text-[var(--text-muted)]">|</span>
+        <span class="text-xs text-[var(--text-muted)]" data-i18n="footerTagline">100% Egyptian Enterprise Technology</span>
+      </div>
+      <div class="text-xs text-[var(--text-muted)] text-center sm:text-end" data-i18n="footerRights">
+        © 2026 Tatweer Global Egypt (tatweerglobal.eg). All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- TATWEER BRAND V1 REPRESENTATIVE 60FPS CANVAS ENGINES & BILINGUAL LOGIC  -->
+  <!-- ===================================================================== -->
+  <script>
+    let currentLang = 'en';
+    let currentArchTab = 'ai';
+
+    function isDarkMode() {
+      return document.documentElement.classList.contains('dark');
+    }
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      const nextDark = !root.classList.contains('dark');
+      if (nextDark) {
+        root.classList.add('dark');
+      } else {
+        root.classList.remove('dark');
+      }
+      try {
+        localStorage.setItem('tatweer-theme', nextDark ? 'dark' : 'light');
+      } catch (e) {}
+
+      selectArchitectureTab(currentArchTab, false);
+      const activeSectorVal = document.getElementById('selectedSectorInput').value;
+      document.querySelectorAll('.sector-btn').forEach(btn => {
+        if (btn.getAttribute('data-sector') === activeSectorVal) {
+          selectSector(btn);
+        }
+      });
+    }
+
+    // Mobile & Tablet Drawer Logic
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileNavDrawer = document.getElementById('mobileNavDrawer');
+    const mobileDrawerBackdrop = document.getElementById('mobileDrawerBackdrop');
+    const hamburgerIcon = document.getElementById('hamburgerIcon');
+    const closeMenuIcon = document.getElementById('closeMenuIcon');
+
+    function openMobileDrawer() {
+      mobileNavDrawer.classList.remove('hidden');
+      mobileDrawerBackdrop.classList.remove('hidden');
+      hamburgerIcon.classList.add('hidden');
+      closeMenuIcon.classList.remove('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeMobileDrawer() {
+      mobileNavDrawer.classList.add('hidden');
+      mobileDrawerBackdrop.classList.add('hidden');
+      hamburgerIcon.classList.remove('hidden');
+      closeMenuIcon.classList.add('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isOpen = !mobileNavDrawer.classList.contains('hidden');
+      isOpen ? closeMobileDrawer() : openMobileDrawer();
+    });
+
+    mobileDrawerBackdrop.addEventListener('click', closeMobileDrawer);
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', closeMobileDrawer);
+    });
+
+    // Bilingual UI Dictionary (English + Arabic)
+    const i18n = {
+      en: {
+        brandName: 'Tatweer Global',
+        brandSub: 'Egypt',
+        navSolutions: 'Solutions',
+        navArchitecture: 'Architecture',
+        navStandards: 'Standards',
+        navCta: 'Get in Touch',
+        drawerThemeAction: 'Switch Theme',
+        drawerLangAction: 'Switch to العربية',
+        heroBadge: '100% Egyptian Enterprise Technology Partner',
+        heroTitle: 'Mission-Critical AI, Zero Trust & Digital Infrastructure Built for Scale.',
+        heroSubtitle: 'Tatweer Global Egypt architects sovereign-ready cloud platforms, intelligent automation, and resilient cybersecurity frameworks for Egypt’s leading enterprises and public institutions.',
+        heroPrimaryCta: 'Explore System Architecture',
+        heroSecondaryCta: 'View Core Capabilities',
+        stat1Label: 'Egyptian Owned & Operated',
+        stat2Label: 'Security-First Architecture',
+        stat3Label: 'Mission-Critical Uptime SLA',
+        solutionsEyebrow: 'Core Capabilities',
+        solutionsTitle: 'Engineered Solutions for Modern Digital Transformation',
+        solutionsSubtitle: 'Six specialized technology practices working in concert to modernize legacy operations, harden security perimeters, and unlock real-time intelligence.',
+        card1Title: 'Artificial Intelligence & Machine Learning',
+        card1Desc: 'Deploy predictive analytics, Arabic/English NLP models, and computer vision pipelines tailored to operational data.',
+        card2Title: 'IoT & Edge Computing',
+        card2Desc: 'Connected edge telemetry, smart mobility grids, and real-time asset monitoring across cities and industrial sites.',
+        card3Title: 'Cybersecurity & Zero Trust',
+        card3Desc: 'Continuous identity verification, network micro-segmentation, and SOC threat defense for regulated enterprises.',
+        card4Title: 'Network Infrastructure',
+        card4Desc: 'Software-defined WAN fabrics, high-throughput data center backbones, and resilient carrier-grade connectivity.',
+        card5Title: 'Cloud Services',
+        card5Desc: 'Hybrid and sovereign cloud migration, Kubernetes container orchestration, and resilient disaster recovery design.',
+        card6Title: 'Intelligent Automation & RPA',
+        card6Desc: 'Eliminate repetitive back-office bottlenecks with intelligent software bots integrated directly into ERP workflows.',
+        exploreLink: 'Explore Architecture',
+        archEyebrow: 'Reference Architecture',
+        archTitle: 'Interactive System Stack Explorer',
+        archSubtitle: 'Inspect how Tatweer Global integrates edge ingestion, zero-trust security, and AI decision layers into a unified enterprise blueprint.',
+        tabAi: 'AI & ML',
+        tabSecurity: 'Zero Trust Security',
+        tabIot: 'IoT & Edge',
+        tabCloud: 'Cloud & RPA',
+        deliverablesHeading: 'Key Technical Deliverables',
+        archRequestCta: 'Request Reference Blueprint for Your Organization',
+        deliveryEyebrow: 'Execution Methodology',
+        deliveryTitle: 'Structured Enterprise Delivery Blueprint',
+        deliverySubtitle: 'A deterministic three-phase lifecycle engineered to de-risk complex national and enterprise deployments.',
+        phase1Title: 'Discovery & Architecture',
+        phase1Desc: 'Security posture assessment, data residency mapping, and sovereign target-state blueprint sign-off.',
+        phase2Title: 'Sovereign Deployment',
+        phase2Desc: 'Zero-trust infrastructure provisioning, ERP/API integration, and automated penetration validation in Cairo.',
+        phase3Title: 'Managed Operations',
+        phase3Desc: 'Continuous SOC telemetry, MLOps model tuning, and dedicated on-site Egyptian engineering support.',
+        navyEyebrow: 'Why Tatweer Global Egypt',
+        navyTitle: 'Built for National Scale, Engineered with Local Accountability',
+        navySubtitle: 'As a standalone 100% Egyptian technology company, we combine rapid on-the-ground engineering in Heliopolis, Cairo with internationally benchmarked governance and security standards.',
+        pillar1Title: '100% Egyptian Ownership',
+        pillar1Desc: 'Standalone national technology enterprise with full local accountability and sovereign IP stewardship.',
+        pillar2Title: 'ISO 27001 & Data Residency',
+        pillar2Desc: 'Aligned with ISO 27001 controls, Egyptian data residency regulations, and strict Zero Trust access governance.',
+        pillar3Title: 'End-to-End Delivery',
+        pillar3Desc: 'From solution architecture and system integration to 24/7 managed operations without vendor lock-in.',
+        pillar4Title: 'Cairo Engineering Hub',
+        pillar4Desc: 'Rapid on-site engineering teams headquartered in Heliopolis, Cairo supporting critical national infrastructure.',
+        contactEyebrow: 'Initiate a Conversation',
+        contactTitle: 'Scope Your Next Enterprise Initiative',
+        contactSubtitle: 'Share your sector and technical priorities. A senior solutions architect from our Heliopolis, Cairo headquarters will respond within one business day.',
+        hqLabel: 'Headquarters',
+        hqAddress: '11th & 12th Floor, Building 54, Thawra Street, Heliopolis, Cairo, Egypt',
+        emailLabel: 'Direct Line & Inquiries',
+        formSectorLabel: '1. Select Your Sector',
+        sectorGov: 'Government & Public Sector',
+        sectorBank: 'Banking & Finance',
+        sectorTelecom: 'Telecom & Utilities',
+        sectorEnterprise: 'Enterprise',
+        formSolutionLabel: '2. Primary Solution Focus',
+        optAi: 'Artificial Intelligence & Machine Learning',
+        optIot: 'IoT & Edge Computing',
+        optSecurity: 'Cybersecurity & Zero Trust',
+        optNetwork: 'Network Infrastructure',
+        optCloud: 'Cloud Services',
+        optRpa: 'Intelligent Automation & RPA',
+        formNameLabel: 'Full Name *',
+        formEmailLabel: 'Work Email *',
+        formOrgLabel: 'Organization / Ministry *',
+        formNotesLabel: 'Project Scope or RFP Timeline',
+        formSubmitBtn: 'Submit Consultation Request',
+        confirmTitle: 'Consultation Request Logged',
+        confirmResetBtn: 'Submit Another Inquiry',
+        footerBrand: 'Tatweer Global Egypt',
+        footerTagline: '100% Egyptian Enterprise Technology',
+        footerRights: '© 2026 Tatweer Global Egypt (tatweerglobal.eg). All rights reserved.'
+      },
+      ar: {
+        brandName: 'تطوير جلوبال',
+        brandSub: 'مصر',
+        navSolutions: 'الحلول التقنية',
+        navArchitecture: 'البنية الهندسية',
+        navStandards: 'المعايير المؤسسية',
+        navCta: 'تواصل معنا الآن',
+        drawerThemeAction: 'تبديل المظهر',
+        drawerLangAction: 'Switch to English',
+        heroBadge: 'شريك تقني مصري ١٠٠٪ للمؤسسات والقطاعات الحيوية',
+        heroTitle: 'ذكاء اصطناعي، أمن سيبراني، وبنية تحتية رقمية مصممة للمؤسسات الكبرى.',
+        heroSubtitle: 'تقوم تطوير جلوبال مصر بهندسة منصات السحابة السيادية، والأتمتة الذكية، وأطر الأمن السيبراني المرنة لكبرى المؤسسات والهيئات في مصر.',
+        heroPrimaryCta: 'استكشف البنية الهندسية',
+        heroSecondaryCta: 'استعرض القدرات الأساسية',
+        stat1Label: 'ملكية وإدارة مصرية بالكامل',
+        stat2Label: 'بنية قائمة على الثقة الصفرية',
+        stat3Label: 'اعتمادية تشغيلية مضمونة',
+        solutionsEyebrow: 'القدرات الأساسية',
+        solutionsTitle: 'حلول هندسية متكاملة للتحول الرقمي المؤسسي',
+        solutionsSubtitle: 'ستة مسارات تقنية متخصصة تعمل بتناغم لتحديث العمليات التشغيلية، وتحصين المحيط السيبراني، وتمكين اتخاذ القرار اللحظي.',
+        card1Title: 'الذكاء الاصطناعي وتعلم الآلة',
+        card1Desc: 'نشر نماذج التحليل التنبؤي، ومعالجة اللغة العربية، والرؤية الحاسوبية المصممة لبيانات التشغيل المؤسسي.',
+        card2Title: 'إنترنت الأشياء والحوسبة الطرفية',
+        card2Desc: 'القياس عن بُعد للأجهزة الطرفية، وأنظمة النقل الذكي، ومراقبة الأصول اللحظية عبر المدن والمواقع الصناعية.',
+        card3Title: 'الأمن السيبراني والثقة الصفرية',
+        card3Desc: 'التحقق المستمر من الهوية، وتقسيم الشبكات الدقيق، وحماية مراكز العمليات الأمنية للمؤسسات المنظمة.',
+        card4Title: 'البنية التحتية للشبكات',
+        card4Desc: 'شبكات SD-WAN المعرّفة بالبرمجيات، والعمود الفقري لمراكز البيانات عالية السرعة والاعتمادية.',
+        card5Title: 'الخدمات السحابية',
+        card5Desc: 'الترحيل إلى السحابة الهجينة والسيادية، وإدارة الحاويات، وتصميم خطط التعافي من الكوارث عالية الاعتمادية.',
+        card6Title: 'الأتمتة الذكية و RPA',
+        card6Desc: 'القضاء على الاختناقات الإدارية المتكررة عبر روبوتات برمجية ذكية تتكامل مباشرة مع أنظمة تخطيط الموارد.',
+        exploreLink: 'استكشف البنية الهندسية',
+        archEyebrow: 'البنية المرجعية',
+        archTitle: 'مستكشف طبقات النظام التفاعلي',
+        archSubtitle: 'تعرّف على كيفية دمج تطوير جلوبال لجمع البيانات الطرفية، وأمن الثقة الصفرية، وطبقات الذكاء الاصطناعي في مخطط موحد.',
+        tabAi: 'الذكاء الاصطناعي',
+        tabSecurity: 'أمن الثقة الصفرية',
+        tabIot: 'إنترنت الأشياء',
+        tabCloud: 'السحابة والأتمتة',
+        deliverablesHeading: 'المخرجات التقنية الرئيسية',
+        archRequestCta: 'اطلب المخطط المرجعي لمؤسستك',
+        deliveryEyebrow: 'منهجية التنفيذ',
+        deliveryTitle: 'مخطط التسليم المؤسسي المنظم',
+        deliverySubtitle: 'دورة حياة هندسية من ثلاث مراحل مصممة لضمان نجاح المشاريع الوطنية والمؤسسية الكبرى.',
+        phase1Title: 'الاستكشاف وهندسة الحلول',
+        phase1Desc: 'تقييم الوضع الأمني، وتخطيط سيادة البيانات، واعتماد المخطط المعماري المستهدف.',
+        phase2Title: 'النشر السحابي السيادي',
+        phase2Desc: 'تجهيز البنية التحتية بالثقة الصفرية، وتكامل الأنظمة وواجهات API، واختبارات الاختراق في القاهرة.',
+        phase3Title: 'التشغيل المُدار المستمر',
+        phase3Desc: 'مراقبة أمنية مستمرة، وضبط نماذج الذكاء الاصطناعي، ودعم هندسي مصري متخصص على مدار الساعة.',
+        navyEyebrow: 'لماذا تطوير جلوبال مصر',
+        navyTitle: 'مصممة للنطاق الوطني، ومُنفذة بكفاءات هندسية محلية',
+        navySubtitle: 'بصفتنا شركة تقنية مصرية مستقلة بنسبة ١٠٠٪، نجمع بين سرعة التنفيذ الهندسي في مصر الجديدة بالقاهرة وأعلى معايير الحوكمة والأمن الدولية.',
+        pillar1Title: 'ملكية مصرية ١٠٠٪',
+        pillar1Desc: 'شركة تقنية وطنية مستقلة بمسؤولية محلية كاملة وحماية سيادية للملكية الفكرية والأنظمة.',
+        pillar2Title: 'متوافق مع ISO 27001 وسيادة البيانات',
+        pillar2Desc: 'التزام كامل بضوابط ISO 27001 ولوائح توطين البيانات المصرية وحوكمة الثقة الصفرية.',
+        pillar3Title: 'تنفيذ متكامل من البداية للنهاية',
+        pillar3Desc: 'بدءاً من تصميم البنية المعمارية وتكامل الأنظمة وحتى التشغيل المُدار على مدار الساعة دون قيود.',
+        pillar4Title: 'مركز هندسي في القاهرة',
+        pillar4Desc: 'فرق هندسية ميدانية سريعة الاستجابة مقرها مصر الجديدة، القاهرة لدعم البنية التحتية الحيوية.',
+        contactEyebrow: 'ابدأ الحوار التقني',
+        contactTitle: 'حدد نطاق مبادرتك المؤسسية القادمة',
+        contactSubtitle: 'شاركنا قطاعك وأولوياتك التقنية، وسيتواصل معك مهندس حلول أول من مقرنا في مصر الجديدة، القاهرة خلال يوم عمل واحد.',
+        hqLabel: 'المقر الرئيسي',
+        hqAddress: 'الدور ١١ و ١٢، عمارة ٥٤، شارع الثورة، مصر الجديدة، القاهرة، مصر',
+        emailLabel: 'الخط المباشر والاستفسارات',
+        formSectorLabel: '١. اختر القطاع',
+        sectorGov: 'القطاع الحكومي والهيئات العامة',
+        sectorBank: 'البنوك والخدمات المالية',
+        sectorTelecom: 'الاتصالات والمرافق',
+        sectorEnterprise: 'المؤسسات الكبرى',
+        formSolutionLabel: '٢. مجال الحل الأساسي',
+        optAi: 'الذكاء الاصطناعي وتعلم الآلة',
+        optIot: 'إنترنت الأشياء والحوسبة الطرفية',
+        optSecurity: 'الأمن السيبراني والثقة الصفرية',
+        optNetwork: 'البنية التحتية للشبكات',
+        optCloud: 'الخدمات السحابية',
+        optRpa: 'الأتمتة الذكية و RPA',
+        formNameLabel: 'الاسم الكامل *',
+        formEmailLabel: 'البريد الإلكتروني للعمل *',
+        formOrgLabel: 'اسم المؤسسة أو الوزارة *',
+        formNotesLabel: 'نطاق المشروع أو الجدول الزمني',
+        formSubmitBtn: 'إرسال طلب الاستشارة',
+        confirmTitle: 'تم تسجيل طلب الاستشارة بنجاح',
+        confirmResetBtn: 'إرسال استفسار آخر',
+        footerBrand: 'تطوير جلوبال مصر',
+        footerTagline: 'تقنية مؤسسية مصرية ١٠٠٪',
+        footerRights: '© ٢٠٢٦ تطوير جلوبال مصر (tatweerglobal.eg). جميع الحقوق محفوظة.'
+      }
+    };
+
+    // =========================================================================
+    // ARCHITECTURAL SHOWCASE & INTERACTIVE TAB CONTROLLERS
+    // =========================================================================
+    const architectureData = {
+      ai: {
+        solutionOption: 'Artificial Intelligence & Machine Learning',
+        image: 'Gemini_Generated_Image_tgqvg3tgqvg3tgqv (3).jpeg',
+        alt: 'Artificial Intelligence and Machine Learning Isometric Architecture',
+        en: {
+          badge: 'AI & Predictive Intelligence Blueprint',
+          title: 'Enterprise Cognitive & Decision Pipeline',
+          desc: 'Transforms raw operational logs and structured databases into real-time executive forecasting, Arabic NLP document routing, and automated anomaly alerts.',
+          deliverables: [
+            'Bilingual Arabic/English Document & Voice NLP Models',
+            'Automated MLOps Training & Drift Monitoring Pipelines',
+            'Executive Predictive Dashboards with Role-Based Access'
+          ]
+        },
+        ar: {
+          badge: 'مخطط الذكاء الاصطناعي والتحليل التنبؤي',
+          title: 'منظومة المعالجة المعرفية ودعم القرار المؤسسي',
+          desc: 'تحويل السجلات التشغيلية وقواعد البيانات المهيكلة إلى تنبؤات لحظية للإدارة التنفيذية، وتصنيف ذكي للوثائق العربية، وتنبيهات استباقية.',
+          deliverables: [
+            'نماذج معالجة اللغة الطبيعية باللغتين العربية والإنجليزية',
+            'خطوط تدريب ومراقبة نماذج تعلم الآلة (MLOps) الآلية',
+            'لوحات مؤشرات تنبؤية تنفيذية بصلاحيات وصول دقيقة'
+          ]
+        }
+      },
+      security: {
+        solutionOption: 'Cybersecurity & Zero Trust',
+        image: 'Gemini_Generated_Image_tgqvg3tgqvg3tgqv (2).jpeg',
+        alt: 'Cybersecurity and Zero Trust Perimeter Isometric Architecture',
+        en: {
+          badge: 'Zero Trust Security Blueprint',
+          title: 'Identity-Centric Perimeter & SOC Defense',
+          desc: 'Eliminates implicit network trust through continuous authentication, workload micro-segmentation, and automated SIEM/SOAR incident containment.',
+          deliverables: [
+            'Zero Trust Network Access (ZTNA) & MFA Enforcement',
+            'East-West Micro-Segmentation Across Hybrid Workloads',
+            'Automated SOC Playbooks & Compliance Audit Reporting'
+          ]
+        },
+        ar: {
+          badge: 'مخطط أمن الثقة الصفرية (Zero Trust)',
+          title: 'الدفاع السيبراني القائم على الهوية ومراكز العمليات الأمنية',
+          desc: 'إلغاء الثقة الضمنية داخل الشبكة عبر التحقق المستمر من الهوية، وتقسيم أحمال العمل الدقيق، والاستجابة الآلية للحوادث السيبرانية.',
+          deliverables: [
+            'تطبيق الوصول الشبكي بالثقة الصفرية (ZTNA) والمصادقة متعددة العوامل',
+            'تقسيم الشبكات الداخلي الدقيق عبر الخوادم والسحابة الهجينة',
+            'أتمتة الاستجابة للحوادث وتقارير الامتثال الأمني الدورية'
+          ]
+        }
+      },
+      iot: {
+        solutionOption: 'IoT & Edge Computing',
+        image: 'Gemini_Generated_Image_tgqvg3tgqvg3tgqv (1).jpeg',
+        alt: 'IoT and Smart Infrastructure Corridor Isometric Architecture',
+        en: {
+          badge: 'IoT & Edge Computing Blueprint',
+          title: 'Real-Time Edge Telemetry & Asset Command',
+          desc: 'Connects thousands of distributed field sensors, smart traffic/fleet nodes, and industrial controllers into a low-latency command platform.',
+          deliverables: [
+            'Secure Edge Gateway Provisioning & OTA Firmware Updates',
+            'Time-Series Telemetry Storage & Digital Twin Visualization',
+            'Automated Predictive Maintenance & Fleet Dispatch Alerts'
+          ]
+        },
+        ar: {
+          badge: 'مخطط إنترنت الأشياء والحوسبة الطرفية',
+          title: 'القياس اللحظي من الحافة وإدارة الأصول الميدانية',
+          desc: 'ربط آلاف المستشعرات الميدانية، وأنظمة النقل والأساطيل الذكية، ووحدات التحكم الصناعية في منصة قيادة فائقة الاستجابة.',
+          deliverables: [
+            'تأمين بوابات الحافة وتحديث البرمجيات عن بُعد (OTA)',
+            'تخزين البيانات الزمنية ولوحات التوأم الرقمي (Digital Twin)',
+            'تنبيهات الصيانة التنبؤية وتوجيه الفرق الميدانية آلياً'
+          ]
+        }
+      },
+      cloud: {
+        solutionOption: 'Cloud Services',
+        image: 'Gemini_Generated_Image_tgqvg3tgqvg3tgqv.jpeg',
+        alt: 'Cloud Services and Intelligent Automation Isometric Architecture',
+        en: {
+          badge: 'Cloud & RPA Modernization Blueprint',
+          title: 'Sovereign Hybrid Cloud & Intelligent Automation',
+          desc: 'Modernizes legacy monolithic applications onto resilient Kubernetes clusters while automating repetitive cross-system workflows with RPA bots.',
+          deliverables: [
+            'Sovereign / Hybrid Cloud Landing Zone & IaC Terraform',
+            'Unattended & Attended RPA Bots for Finance & HR Ops',
+            'Automated Active-Active Disaster Recovery Orchestration'
+          ]
+        },
+        ar: {
+          badge: 'مخطط التحول السحابي وأتمتة العمليات (RPA)',
+          title: 'السحابة الهجينة السيادية والأتمتة الذكية للأعمال',
+          desc: 'تحديث التطبيقات التقليدية إلى بيئات حاويات مرنة (Kubernetes) مع أتمتة الإجراءات المتكررة بين الأنظمة عبر الروبوتات البرمجية.',
+          deliverables: [
+            'بناء بيئة السحابة السيادية والهجينة عبر البنية ككود (IaC)',
+            'روبوتات أتمتة ذكية لعمليات المالية والموارد البشرية وخدمة العملاء',
+            'أتمتة خطط التعافي من الكوارث واستمرارية الأعمال'
+          ]
+        }
+      }
+    };
+
+    // Hero Showcase Image Switcher (Zero Text Overlays, Audited Token States)
+    function setHeroImage(btnEl) {
+      const targetSrc = btnEl.getAttribute('data-hero-img');
+      const heroImg = document.getElementById('heroShowcaseImg');
+      if (!heroImg || !targetSrc) return;
+
+      document.querySelectorAll('.hero-pill').forEach(pill => {
+        if (pill === btnEl) {
+          pill.className = 'hero-pill min-h-[34px] px-3 py-1 rounded-lg text-xs font-semibold bg-[#2352A4] text-white transition-colors cursor-pointer';
+        } else {
+          pill.className = 'hero-pill min-h-[34px] px-3 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-[#11203B] text-[var(--text-secondary)] border border-[var(--border-hairline)] hover:text-[var(--brand-link)] transition-colors cursor-pointer';
+        }
+      });
+
+      if (heroImg.getAttribute('src') !== targetSrc) {
+        heroImg.style.opacity = '0.25';
+        setTimeout(() => {
+          heroImg.src = targetSrc;
+          heroImg.style.opacity = '1';
+        }, 140);
+      }
+    }
+
+    // Update Architecture Explorer UI & Smoothly Crossfade Architectural Image
+    function selectArchitectureTab(tabKey, shouldScroll = true) {
+      currentArchTab = tabKey;
+
+      document.querySelectorAll('.arch-tab').forEach(btn => {
+        const isTarget = btn.getAttribute('data-tab') === tabKey;
+        if (isTarget) {
+          btn.className = 'arch-tab snap-start min-h-[44px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all cursor-pointer bg-[#2352A4] text-white shadow-xs';
+        } else {
+          btn.className = 'arch-tab snap-start min-h-[44px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all cursor-pointer text-[var(--text-secondary)] hover:text-[var(--text-primary)]';
+        }
+      });
+
+      const domainObj = architectureData[tabKey];
+      const data = domainObj[currentLang];
+
+      document.getElementById('archBadge').textContent = data.badge;
+      document.getElementById('archPanelTitle').textContent = data.title;
+      document.getElementById('archPanelDesc').textContent = data.desc;
+
+      const archImg = document.getElementById('archShowcaseImg');
+      if (archImg && domainObj.image) {
+        if (archImg.getAttribute('src') !== domainObj.image) {
+          archImg.style.opacity = '0.25';
+          setTimeout(() => {
+            archImg.src = domainObj.image;
+            archImg.alt = domainObj.alt;
+            archImg.style.opacity = '1';
+          }, 140);
+        } else {
+          archImg.alt = domainObj.alt;
+        }
+      }
+
+      const listEl = document.getElementById('archDeliverables');
+      listEl.innerHTML = data.deliverables.map(item => `
+        <li class="flex items-start gap-2.5">
+          <svg class="w-4 h-4 text-[var(--brand-link)] shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          <span>${item}</span>
+        </li>
+      `).join('');
+
+      if (shouldScroll) {
+        const section = document.getElementById('architecture');
+        if (section) {
+          section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    }
+
+    function prefillInquiryFromArch() {
+      const selectEl = document.getElementById('solutionSelect');
+      const targetVal = architectureData[currentArchTab].solutionOption;
+      if (selectEl && targetVal) {
+        selectEl.value = targetVal;
+      }
+      resetConsultationForm();
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function selectSector(btnEl) {
+      document.querySelectorAll('.sector-btn').forEach(btn => {
+        btn.className = 'sector-btn min-h-[48px] px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-[var(--border-hairline)] bg-[var(--bg-canvas)] dark:bg-[#0B1528] text-[var(--text-secondary)] hover:border-[#2352A4]/40 dark:hover:border-[#5EB5EB]/40 transition-all cursor-pointer';
+      });
+      btnEl.className = 'sector-btn min-h-[48px] px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-[#2352A4] dark:border-[#5EB5EB] bg-[#EBF4FB] dark:bg-[#0F1E38] text-[var(--brand-link)] transition-all cursor-pointer';
+      document.getElementById('selectedSectorInput').value = btnEl.getAttribute('data-sector');
+    }
+
+    // Toggle Language (English LTR <-> Arabic RTL)
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'ar' : 'en';
+      const htmlEl = document.documentElement;
+      htmlEl.setAttribute('lang', currentLang);
+      htmlEl.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+
+      document.getElementById('langToggleLabel').textContent = currentLang === 'en' ? 'العربية' : 'English';
+
+      const dict = i18n[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      if (currentLang === 'ar') {
+        document.getElementById('fullName').placeholder = 'مثال: طارق المنصوري';
+        document.getElementById('orgName').placeholder = 'مثال: هيئة التحول الرقمي الوطنية';
+        document.getElementById('projectNotes').placeholder = 'اذكر باختصار أهدافك التقنية، الجدول الزمني المستهدف، أو متطلبات الامتثال...';
+      } else {
+        document.getElementById('fullName').placeholder = 'e.g. Tarek El-Mansoury';
+        document.getElementById('orgName').placeholder = 'e.g. National Digital Transformation Authority';
+        document.getElementById('projectNotes').placeholder = 'Briefly describe your technical objectives, target timeline, or compliance requirements...';
+      }
+
+      selectArchitectureTab(currentArchTab, false);
+    }
+
+    document.getElementById('langToggleBtn').addEventListener('click', toggleLanguage);
+
+    // Handle B2B Consultation Form Submission
+    document.getElementById('consultationForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('fullName').value.trim();
+      const org = document.getElementById('orgName').value.trim();
+      const sector = document.getElementById('selectedSectorInput').value;
+      const solution = document.getElementById('solutionSelect').value;
+
+      const summaryEl = document.getElementById('confirmSummary');
+      if (currentLang === 'ar') {
+        summaryEl.textContent = `شكراً لك ${name} (${org}). استلم فريق هندسة الحلول في مصر الجديدة بالقاهرة طلبك بخصوص (${solution}) لقطاع (${sector})، وسنتواصل معك خلال يوم عمل واحد.`;
+      } else {
+        summaryEl.textContent = `Thank you, ${name} (${org}). Our Heliopolis, Cairo enterprise architecture desk has logged your inquiry regarding ${solution} for the ${sector} sector and will respond within one business day.`;
+      }
+
+      document.getElementById('consultationForm').classList.add('hidden');
+      document.getElementById('confirmationState').classList.remove('hidden');
+    });
+
+    function resetConsultationForm() {
+      document.getElementById('consultationForm').reset();
+      document.getElementById('confirmationState').classList.add('hidden');
+      document.getElementById('consultationForm').classList.remove('hidden');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      selectArchitectureTab('ai', false);
+    });
+  </script>
+</body>
+</html>
